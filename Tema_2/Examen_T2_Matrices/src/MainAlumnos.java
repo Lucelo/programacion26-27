@@ -1,3 +1,4 @@
+
 public class MainAlumnos {
 
     static void main(String[] args) {
@@ -136,40 +137,36 @@ public class MainAlumnos {
         //Tiene que comprobar si dentro de la misma matrix si en cada bloque es diferente
         bloques = isBloques(tablero, bloques);
 
-        if (matrix && filas &&  columnas && bloques) {
+        if (matrix && filas && columnas && bloques) {
             valido = true;
         }
 
         return valido;
     }
+
     // Deveria comprovar de 3 x 3 y hacer una busqueda dentro bloque especifico se recorre y sigue hasta el final
     private static boolean isBloques(int[][] tablero, boolean bloques) {
-        for (int i = 0; i < tablero.length; i += 3) {
-            for (int j = 0; j < tablero[i].length; j += 3) {
+
+        for (int i = 0; i < 9; i += 3) {
+            for (int j = 0; j < 9; j += 3) {
+
+                boolean[] encontrados = new boolean[10];
 
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
-                        for (int m = 0; m < 3; m++) {
-                            if (j + l != j + m) {
 
-                                if (tablero[i + k][j + l] == tablero[i + k][j + m]) {
-                                    bloques = false;
-                                    break;
-                                }
-                                if (tablero[j + l][i + k] == tablero[j + m][i + k]) {
-                                    bloques = false;
-                                    break;
-                                }
-                            }
+                        int numero = tablero[i + k][j + l];
 
+                        if (numero < 1 || numero > 9 || encontrados[numero]) {
+                            bloques = false;
                         }
 
+                        encontrados[numero] = true;
                     }
                 }
-
-
             }
         }
+
         return bloques;
     }
 
@@ -209,14 +206,16 @@ public class MainAlumnos {
 
     //Comprueba el tamaño de la matrix si es un 9x9
     private static boolean isMatrix(int[][] tablero, boolean matrix) {
+        if (tablero.length != 9) {
+            matrix = false;
+        }
+
         for (int i = 0; i < tablero.length; i++) {
-            for (int j = 0; j < tablero.length; j++) {
-                if (tablero[i][j] == 0) {
-                    matrix = false;
-                    break;
-                }
+            if (tablero[i].length != 9) {
+                matrix = false;
             }
         }
+
         return matrix;
     }
 }
